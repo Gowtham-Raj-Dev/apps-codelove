@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import AdSenseScript from "@/components/AdSenseScript";
+import RouteScrollReset from "@/components/RouteScrollReset";
 import { site, PERSON_ID, ORG_ID, WEBSITE_ID } from "@/data/site";
 import { assetUrl } from "@/lib/asset";
 
@@ -100,6 +101,7 @@ export default function RootLayout({ children }) {
         <script defer src={assetUrl("/dl.js")} />
       </head>
       <body className={inter.variable}>
+        <RouteScrollReset />
         {ADSENSE_CLIENT ? <AdSenseScript client={ADSENSE_CLIENT} /> : null}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }} />
         <a href="#main" className="skip-link">
