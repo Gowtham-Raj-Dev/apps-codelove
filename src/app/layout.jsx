@@ -85,6 +85,9 @@ const siteJsonLd = {
 // Google AdSense publisher ID (same account as codelove.in). Empty string turns AdSense off.
 const ADSENSE_CLIENT = "ca-pub-1282068947061740";
 
+// Google Analytics 4 property for apps.codelove.in
+const GA_ID = "G-LKJS3JNLFH";
+
 const HUB_SCRIPT ="if(/CodeloveHub\\//.test(navigator.userAgent))document.documentElement.classList.add('in-hub')";
 
 export default function RootLayout({ children }) {
@@ -97,6 +100,13 @@ export default function RootLayout({ children }) {
         {ADSENSE_CLIENT ? <meta name="google-adsense-account" content={ADSENSE_CLIENT} /> : null}
         {/* CodeLove Analytics (admin.codelove.in) */}
         <script defer src="https://admin.codelove.in/t.js" />
+        {/* Google Analytics 4: this site's own property */}
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');`,
+          }}
+        />
         {/* APK download counts (public/dl.js → Firestore dl/apps) */}
         <script defer src={assetUrl("/dl.js")} />
       </head>
