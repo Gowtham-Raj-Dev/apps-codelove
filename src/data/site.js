@@ -62,5 +62,7 @@ export const networkLinks = [
   { label: "Webly – Website Tools", href: "https://webly.codelove.in" },
   { label: "Minisites – Small Website", href: "https://minisites.codelove.in" },
   { label: "Noise Remover", href: "https://noiseremover.codelove.in" },
+  { label: "Audio to Text", href: "https://audiototext.codelove.in" },
+  { label: "Audio Translator", href: "https://audiotranslator.codelove.in" },
   { label: "Gowtham, creative web developer", href: "https://gowtham.codelove.in" },
 ];
