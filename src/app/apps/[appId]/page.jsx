@@ -58,23 +58,47 @@ export default async function AppDetailPage({ params }) {
     { icon: Info, label: "Price", value: "Free" },
   ];
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": isGame ? "VideoGame" : "SoftwareApplication",
-    name: app.name,
-    description: app.description,
-    applicationCategory: isGame ? "GameApplication" : `${app.category}Application`,
-    operatingSystem: app.androidVersion,
-    softwareVersion: app.version,
-    fileSize: app.size,
-    ...(app.cover ? { image: new URL(app.cover, site.url).href } : {}),
-    ...(app.comingSoon ? {} : { downloadUrl: new URL(app.apkUrl, site.url).href }),
-    url: `${site.url}/apps/${app.id}/`,
-    author: { "@id": PERSON_ID },
-    publisher: { "@id": ORG_ID },
-    isPartOf: { "@id": WEBSITE_ID },
-    offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
-  };
+  const faqs = app.faqs?.length
+    ? app.faqs
+    : [
+        {
+          q: `Is ${app.name} free to download and use?`,
+          a: `Yes, ${app.name} is completely free with no account or subscription required.`,
+        },
+        {
+          q: `What Android version does ${app.name} require?`,
+          a: `${app.name} works on ${app.androidVersion} (${app.size} APK).${app.webAppUrl ? ` You can also use it online in any browser without installing.` : ""}`,
+        },
+      ];
+
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": isGame ? "VideoGame" : "SoftwareApplication",
+      name: app.name,
+      description: app.description,
+      applicationCategory: isGame ? "GameApplication" : `${app.category}Application`,
+      operatingSystem: app.androidVersion,
+      softwareVersion: app.version,
+      fileSize: app.size,
+      ...(app.cover ? { image: new URL(app.cover, site.url).href } : {}),
+      ...(app.comingSoon ? {} : { downloadUrl: new URL(app.apkUrl, site.url).href }),
+      url: `${site.url}/apps/${app.id}/`,
+      author: { "@id": PERSON_ID },
+      publisher: { "@id": ORG_ID },
+      isPartOf: { "@id": WEBSITE_ID },
+      offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    },
+  ];
 
   return (
     <article style={{ "--accent": app.accent }}>
@@ -267,6 +291,22 @@ export default async function AppDetailPage({ params }) {
           </div>
         </section>
       )}
+
+      <section className="section" aria-labelledby="faq-title" style={{ paddingTop: 0 }}>
+        <div className="container">
+          <div className="section-head">
+            <h2 id="faq-title">{app.name} FAQs</h2>
+          </div>
+          <dl className="info-grid">
+            {faqs.map((f) => (
+              <div key={f.q} style={{ gridColumn: "span 1" }}>
+                <dt style={{ fontWeight: 600 }}>{f.q}</dt>
+                <dd style={{ marginTop: 6 }}>{f.a}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
 
       <Rail id="related-title" title="You may also like" moreHref="/apps" moreLabel="All apps">
         {related.map((item) => (

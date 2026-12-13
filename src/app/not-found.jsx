@@ -1,8 +1,8 @@
-import Link from "next/link";
-import { ArrowLeft, LayoutGrid } from "lucide-react";
+import NotFoundRedirect from "./not-found-redirect";
 
 export const metadata = {
-  title: "Page not found",
+  title: "404 — Page not found",
+  robots: { index: false, follow: true },
 };
 
 export default function NotFound() {
@@ -16,16 +16,7 @@ export default function NotFound() {
           This page could not be found
         </h1>
         <p>The link may be old, or the app may have moved.</p>
-        <div className="actions">
-          <Link href="/" className="btn btn-primary">
-            <ArrowLeft size={17} aria-hidden="true" />
-            Home
-          </Link>
-          <Link href="/apps" className="btn btn-secondary">
-            <LayoutGrid size={17} aria-hidden="true" />
-            All apps
-          </Link>
-        </div>
+        <NotFoundRedirect />
       </div>
     </section>
   );

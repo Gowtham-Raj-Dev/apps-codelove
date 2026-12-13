@@ -16,12 +16,30 @@ export const webApps = [
   {
     id: "insta-downloader",
     name: "Insta Downloader",
-    seoTitle: "Instagram Downloader App for Android — Free APK",
-    heading: "Insta Downloader: Instagram Downloader App",
+    seoTitle: "Insta Downloader APK & Web — Free Instagram Reels Saver (No Login)",
+    heading: "Insta Downloader APK — Free Instagram & Pinterest Saver",
     searchAnswer: [
       {
-        h: "An Instagram downloader app with Share to download",
-        p: "Tap Share on a reel or post in Instagram and pick Insta Downloader: the link opens ready to save, and the video or photo goes to your Downloads folder. It also saves Pinterest videos and images, takes many links at once and never asks for your Instagram password.",
+        h: "Free Instagram downloader APK & online web tool — no login needed",
+        p: "Tap Share on a reel or post in Instagram and pick Insta Downloader, or use the online web downloader directly in your browser. It saves Instagram Reels, posts, and Pinterest videos/images straight to your Downloads folder in HD, supports bulk links, and never asks for your Instagram login.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Is Insta Downloader APK free without Instagram login?",
+        a: "Yes. Insta Downloader is 100% free and never asks for your Instagram username or password.",
+      },
+      {
+        q: "Can I use it without installing the Android APK?",
+        a: "Yes. Click 'Use online' right above to open the web downloader at downloader.codelove.in on Android, iPhone, or PC.",
+      },
+      {
+        q: "Why does Android ask for permission when installing the APK?",
+        a: "Because it is a direct APK download outside the Play Store (2 MB, Android 8.0+), Android prompts once to allow installs from your browser.",
+      },
+      {
+        q: "How do I save Reels faster with the app?",
+        a: "In Instagram, tap Share on any Reel or post and choose Insta Downloader — it opens pre-filled and saves straight to your Downloads folder.",
       },
     ],
     tagline: "Save Instagram and Pinterest videos and photos",
