@@ -8,6 +8,7 @@ import { site, PERSON_ID, ORG_ID, WEBSITE_ID } from "@/data/site";
 import { assetUrl } from "@/lib/asset";
 
 import "@/styles/app.css";
+import { ADMAVEN_SCRIPT } from "@/lib/admaven";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -109,6 +110,8 @@ export default function RootLayout({ children }) {
         />
         {/* APK download counts (public/dl.js → Firestore dl/apps) */}
         <script defer src={assetUrl("/dl.js")} />
+        {/* AdMaven Pop + Floater: switch on or off in src/lib/admaven.js */}
+        {ADMAVEN_SCRIPT ? <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: ADMAVEN_SCRIPT }} /> : null}
       </head>
       <body className={inter.variable}>
         <RouteScrollReset />
