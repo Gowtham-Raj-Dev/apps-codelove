@@ -84,7 +84,8 @@ const siteJsonLd = {
 };
 
 // Google AdSense publisher ID (same account as codelove.in). Empty string turns AdSense off.
-const ADSENSE_CLIENT = "ca-pub-1282068947061740";
+// Off while AdMaven runs (src/lib/admaven.js). To go back, switch AdMaven off first, then put "ca-pub-1282068947061740" here.
+const ADSENSE_CLIENT = "";
 
 // Google Analytics 4 property for apps.codelove.in
 const GA_ID = "G-LKJS3JNLFH";

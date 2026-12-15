@@ -9,8 +9,8 @@
  * - not inside the CodeLove Android app (CodeloveHub)
  */
 export const ADMAVEN = {
-  enabled: false,
-  pop: { on: true, zone: "1740413" },
+  enabled: true,
+  pop: { on: false, zone: "1740413" },
   floater: { on: true, zone: "1740414" },
 };
 
