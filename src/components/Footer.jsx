@@ -38,7 +38,10 @@ export default function Footer() {
             </ul>
           </div>
 
-          <nav className="footer-network" aria-label="CodeLove network">
+        </div>
+
+        <div className="footer-network">
+          <nav aria-label="CodeLove network">
             <h2>CodeLove network</h2>
             <ul>
               {networkLinks.map((link) => (
@@ -48,6 +51,14 @@ export default function Footer() {
               ))}
             </ul>
           </nav>
+          <div className="footer-codelove">
+            <a href={site.parentSiteUrl} target="_blank" rel="noopener noreferrer" aria-label="CodeLove — codelove.in">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/codelove/codelove-footer-on-dark.png" alt="CodeLove" width={704} height={144} loading="lazy" />
+            </a>
+            {/* What CodeLove is, in one line — same text on every CodeLove site. */}
+            <p>CodeLove makes free web tools, apps and games for creators, students and developers — simple to use, no hidden fees.</p>
+          </div>
         </div>
 
         <div className="footer-bottom">

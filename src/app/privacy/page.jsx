@@ -64,6 +64,10 @@ export default function PrivacyPage() {
 
           <h2>Contact</h2>
           <p>
+            If you send a message from the contact page, we store your name, email address and message in Google Firebase so we can read it and reply.
+            We use it only for that. To have a message deleted, email us.
+          </p>
+          <p>
             Questions about privacy or a specific app? Write to{" "}
             <a href="mailto:gowtham@codelove.in">gowtham@codelove.in</a> or reach {site.developer} through{" "}
             <a href={site.parentSiteUrl} target="_blank" rel="noreferrer">
@@ -71,7 +75,7 @@ export default function PrivacyPage() {
             </a>
             .
           </p>
-          <p className="muted">Last updated: November {site.year}</p>
+          <p className="muted">Last updated: December {site.year}</p>
         </div>
       </div>
     </section>

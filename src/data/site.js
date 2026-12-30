@@ -30,13 +30,12 @@ export const navLinks = [
   { label: "Home", href: "/" },
   { label: "Games", href: "/apps?category=Games" },
   { label: "All apps", href: "/apps" },
-  { label: "Community", href: "/community" },
   { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export const footerLinks = [
   { label: "All apps", href: "/apps" },
-  { label: "Community", href: "/community" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
   { label: "Privacy", href: "/privacy" },

@@ -1,14 +1,14 @@
 import Link from "next/link";
-import { ArrowRight, Mail, MessageCircle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Breadcrumb from "@/components/Breadcrumb";
+import ContactPanel from "@/components/ContactPanel";
 import { site } from "@/data/site";
 
 const EMAIL = "gowtham@codelove.in";
-const WHATSAPP = "https://wa.me/916369494396";
 
 export const metadata = {
   title: "Contact",
-  description: `Contact ${site.developer}, the maker of CodeLove Apps: questions, bug reports and app ideas by email or WhatsApp.`,
+  description: `Contact ${site.developer}, the maker of CodeLove Apps: questions, bug reports and app ideas by contact form, email or WhatsApp.`,
   alternates: { canonical: "/contact/" },
   openGraph: {
     title: `Contact — ${site.name}`,
@@ -36,14 +36,6 @@ export default function ContactPage() {
                 before it went wrong. A screenshot helps a lot.
               </p>
             </div>
-            <div className="detail-actions">
-              <a href={`mailto:${EMAIL}`} className="btn btn-primary btn-lg">
-                <Mail size={17} aria-hidden="true" /> {EMAIL}
-              </a>
-              <a href={WHATSAPP} className="btn btn-secondary btn-lg" target="_blank" rel="noreferrer">
-                <MessageCircle size={17} aria-hidden="true" /> WhatsApp
-              </a>
-            </div>
           </div>
 
           <aside className="profile" aria-label="More">
@@ -59,6 +51,15 @@ export default function ContactPage() {
               </Link>
             </div>
           </aside>
+        </div>
+        <div style={{ marginTop: 40 }}>
+          <ContactPanel
+            site="apps.codelove.in"
+            email={EMAIL}
+            accent="#3b82f6"
+            accentInk="#ffffff"
+            bugHint="Which app is it? Add your phone model and Android version, and what happened."
+          />
         </div>
       </div>
     </section>
